@@ -1,0 +1,27 @@
+name: cs-offer-skill
+description: |
+  计算机科学求职面试综合技能包 - 整合 9 个顶级 GitHub 仓库
+
+  涵盖内容：
+  - 算法与数据结构
+  - 系统设计
+  - LeetCode 高频题
+  - 校园招聘面试
+  - AI/ML 岗位准备
+  - C++/自动驾驶方向
+  - 大厂面试经验
+
+instructions: |
+  当用户询问以下内容时使用此技能：
+  - 算法和数据结构问题
+  - LeetCode 题目解法
+  - 系统设计问题
+  - 面试准备建议
+  - 校园招聘指导
+  - AI/ML 岗位面试
+  - C++ 技术面试
+  - 自动驾驶领域知识
+  - 大厂面试流程和技巧
+
+version: 1.0.0
+sources: 9 GitHub repositories
