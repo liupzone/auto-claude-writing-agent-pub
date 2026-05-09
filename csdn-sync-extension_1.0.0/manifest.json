@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "CSDN同步助手",
+  "version": "1.0.0",
+  "description": "CSDN社区博客文章一键同步到多平台的工具助手",
+  "action": {
+    "default_icon": "assets/logo-48.png",
+    "default_popup": "dist/popup/index.html"
+  },
+  "background": {
+    "service_worker": "dist/background/index.mjs"
+  },
+  "icons": {
+    "16": "assets/logo-16.png",
+    "48": "assets/logo-48.png",
+    "128": "assets/logo-128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "cookies",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "tabs",
+    "offscreen",
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*.csdn.net/*",
+        "https://*.csdn.net/*"
+      ],
+      "js": [
+        "dist/content/web-api.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "dist/contentScripts/index.global.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "*://*.csdn.net/*",
+      "*://csdn.net/*"
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dist/contentScripts/style.css",
+        "assets/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
